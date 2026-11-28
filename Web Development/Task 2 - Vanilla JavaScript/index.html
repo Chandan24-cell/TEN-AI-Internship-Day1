@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow interactive task management dashboard">
+    <title>TaskFlow | Interactive Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="#" class="brand">Task<span>Flow.</span></a>
+
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav aria-label="Dashboard navigation">
+                <a href="#overview" class="nav-item active">
+                    <span>▦</span> Overview
+                </a>
+                <a href="#tasks" class="nav-item">
+                    <span>☑</span> My Tasks
+                </a>
+                <a href="#reports" class="nav-item">
+                    <span>▤</span> Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile-avatar">CK</div>
+                <div>
+                    <strong>Chandan Kumar</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+                    <h1>Dashboard Overview</h1>
+                    <p class="welcome-text">
+                        Welcome back! Here's your task progress.
+                    </p>
+                </div>
+
+                <span class="date-label" id="currentDate">Today</span>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats-grid" id="overview"
+                     aria-label="Task statistics">
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                    <small>All available tasks</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                    <small>Successfully finished</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>In Progress</p>
+                    <h2 id="progressTasks">0</h2>
+                    <small>Currently being worked on</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon red">!</div>
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                    <small>Waiting to be started</small>
+                </article>
+
+            </section>
+
+            <!-- Task Management -->
+            <section class="task-section" id="tasks">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Task Management</h2>
+                        <p>Search, filter and manage your tasks.</p>
+                    </div>
+                    <span class="result-count" id="resultCount">
+                        0 tasks
+                    </span>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="filter-bar">
+
+                    <label class="search-box">
+                        <span aria-hidden="true">⌕</span>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search tasks..."
+                            aria-label="Search tasks by name">
+                    </label>
+
+                    <select id="categoryFilter"
+                            aria-label="Filter by category">
+                        <option value="all">All Categories</option>
+                        <option value="Development">Development</option>
+                        <option value="Design">Design</option>
+                        <option value="Research">Research</option>
+                        <option value="Testing">Testing</option>
+                    </select>
+
+                    <select id="statusFilter"
+                            aria-label="Filter by status">
+                        <option value="all">All Statuses</option>
+                        <option value="Completed">Completed</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+
+                    <button type="button" id="resetFilters"
+                            class="reset-button">
+                        Reset Filters
+                    </button>
+
+                </div>
+
+                <!-- Task Table -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task Name</th>
+                                <th>Category</th>
+                                <th>Due Date</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="taskTableBody">
+                            <!-- JavaScript will generate task rows here -->
+                        </tbody>
+                    </table>
+
+                    <p id="emptyState" class="empty-state" hidden>
+                        No tasks found. Try changing your search or filters.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer" id="reports">
+                <p>© 2026 TaskFlow. Vanilla JavaScript Dashboard Project.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

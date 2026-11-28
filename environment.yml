@@ -1,0 +1,11 @@
+name: ten-ai-day1
+
+channels:
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - jupyterlab
+      - ipykernel

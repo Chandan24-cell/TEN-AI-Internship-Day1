@@ -9,3 +9,4 @@ dependencies:
   - pip:
       - jupyterlab
       - ipykernel
+      - numpy==2.4.6
